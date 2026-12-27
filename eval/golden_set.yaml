@@ -1,0 +1,7 @@
+# Write at least 5 questions yourself. Suggested shape:
+#
+# - id: q1
+#   question: "..."
+#   min_sources: 3
+#   must_cover: ["subtopic A", "subtopic B"]
+[]

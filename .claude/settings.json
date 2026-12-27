@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["Bash(uv run pytest *)", "Bash(uv run pytest)"],
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Edit(./exam-answers.md)"]
+  }
+}
