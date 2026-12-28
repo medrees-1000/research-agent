@@ -60,7 +60,17 @@ docker run --env-file .env -p 8000:8000 research-agent
 TODO
 
 ## MCP integration
-TODO: server, why, tool schemas.
+Custom stdio server, [tools/mcp_server.py](tools/mcp_server.py), with two SEC-specific tools.
+General search and fetch tools were rejected: they return noise and let the model fetch any URL.
+
+| Tool | Input | Returns |
+|---|---|---|
+| `list_filings` | `company` (ticker) | `status`, `filings[]`: `accession_number`, `fiscal_year`, `period_end`, `filed`, `url` |
+| `get_section` | `company`, `accession_number`, `section` (`risk_factors` or `mdna`), `chunk` (from 0) | `status`, `accession_number`, `section`, `url`, `chunk`, `total_chunks`, `text` |
+
+The server cuts out the section, so whole filings never reach the model. Sections come in
+20,000-character chunks. `status: not_found` means SEC has no such item; network and parsing
+failures are MCP errors.
 
 ## Job model
 TODO

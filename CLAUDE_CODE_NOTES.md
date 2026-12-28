@@ -11,3 +11,9 @@ the Claude app, before any Claude Code session.
 ## One prompt that produced a meaningful piece of code
 
 ## Session log
+
+- 2026-12-28: Design grilling, then schemas, state, Planner and routing (mostly written by me),
+  the EDGAR MCP server (Claude) and MCP client (me, fixed by Claude).
+  Claude's misses: suggested today's date in the prompt to resolve "last year" (breaks when the
+  10-K is not filed yet); its first fix for a swallowed error in the client still failed the test.
+  A placeholder state key was dropped silently and earlier tests still passed.

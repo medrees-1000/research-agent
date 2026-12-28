@@ -17,12 +17,9 @@ Company research on US public companies, using SEC EDGAR filings as the main sou
 
 ## How to work with me
 
-I am building this to learn it and must defend it on video. Default to **skeleton mode**:
+I am building this to learn it and must defend it on video. How we work, the decisions
+so far and the next step are in @docs/handoff.md. Update that file when we stop.
 
-- Give signatures, types, docstrings and numbered `TODO` hints. Leave bodies as `raise NotImplementedError`.
-- Write a full implementation only when I say "implement" for a specific file or function.
-- Do one file or one graph node at a time. Explain the design choice and one alternative in a few lines.
-- When I ask for a review, point at problems and suggest a direction. Do not rewrite my code unasked.
 - Never write or draft `exam-answers.md`. The course forbids LLM-generated answers.
 - When I correct you, or you got something wrong, suggest a line for `CLAUDE_CODE_NOTES.md`.
 
