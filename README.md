@@ -1,7 +1,16 @@
 # Research Agent
 
 ## Problem statement
-TODO: one paragraph. Who uses this, and what shape of question does it answer?
+Analysts at a professional services firm spend about 4 hours a day on early-stage
+research before deliverable work can begin. For US public companies, much of that is
+finding the right SEC filing, locating the relevant section, comparing it with the
+previous year and noting where each fact came from.
+
+This system takes a research question about a US public company and returns a short
+report in which each claim cites the filing and section it came from. When the
+filings don't answer the question, it says so.
+
+It is a first pass for an analyst to check. It does not give investment advice.
 
 ## Architecture
 Starting shape; redraw it to match your graph.

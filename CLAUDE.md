@@ -3,6 +3,18 @@
 Multi-agent research workflow: question -> Planner -> Researcher(s) -> Synthesizer -> cited report.
 Full requirements: @docs/requirements.md
 
+## Domain
+
+Company research on US public companies, using SEC EDGAR filings as the main source.
+
+- Scope for v1: a few companies, annual reports (10-K), a couple of sections
+  (start with Risk Factors and Management's Discussion and Analysis).
+- Example question: "What risks does the company report, and how did they change from last year?"
+- Every claim cites a source ID that includes the filing's accession number and section.
+- If the filings don't answer the question, say so. No investment advice.
+- EDGAR needs no API key, but requests must send a User-Agent identifying me.
+  Respect its rate limits and read the contact value from an env var.
+
 ## How to work with me
 
 I am building this to learn it and must defend it on video. Default to **skeleton mode**:
