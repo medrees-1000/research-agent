@@ -13,18 +13,30 @@ filings don't answer the question, it says so.
 It is a first pass for an analyst to check. It does not give investment advice.
 
 ## Architecture
-Starting shape; redraw it to match your graph.
+Planned design. Research agents run one after another first, in parallel later.
 
 ```mermaid
 flowchart TD
     START --> planner
-    planner -->|no sub-tasks| insufficient[insufficient input] --> END
-    planner -->|sub-tasks| researcher
-    researcher -->|MCP| server[(MCP server)]
-    researcher --> synthesizer
-    synthesizer -->|missing info, once| planner
+    planner -->|first visit, no sub-tasks| insufficient[insufficient input]
+    insufficient --> END
+    planner -->|sub-tasks| researcher[research agent]
+    planner -->|second visit, nothing new| synthesizer
+    researcher -->|tasks remain| researcher
+    researcher -->|all tasks done| synthesizer
+    researcher <-->|tool calls| server[(MCP server)]
+    synthesizer -->|something fetchable is missing, once| planner
     synthesizer --> END
 ```
+
+- **Planner:** up to 4 sub-tasks. On a second visit, up to 2 more, only for what is missing.
+  It asks for `latest`, `previous` or a named year; the research agent resolves that
+  against the SEC filing list, so the LLM never guesses which filings exist.
+- **Research agent:** one sub-task per step, at most 5 tool calls, 60-second limit,
+  one retry. Records `ok`, `failed` or `not found`.
+- **Synthesizer:** writes the cited report. With no sources, returns a fixed message
+  listing what failed, without calling the LLM.
+- **All first-visit tasks failed:** no trip back to the Planner; report the errors.
 
 ## Setup
 Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and Docker.
