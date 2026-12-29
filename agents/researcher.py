@@ -99,6 +99,9 @@ SYSTEM_PROMPT = (
     "quote and its source id (e.g. [accession:section:chunk]). Do not give "
     "investment advice. "
     "The company, filing and section are already chosen; you only pick chunk numbers. "
+    "Read the whole section before you write: every result shows total_chunks, so keep "
+    "asking until you have chunks 0 to total_chunks - 1, up to {MAX_TOOL_CALLS} chunks. "
+    "Do not summarise after only the first chunks. "
     "Reply with the points only, with no notes about tools or how you got the text."
 )
 
