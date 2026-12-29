@@ -1,4 +1,4 @@
-# Handoff (last updated 2026-12-28)
+# Handoff (last updated 2026-12-29)
 
 Read this first, then continue from "Next step".
 
@@ -34,27 +34,38 @@ Read this first, then continue from "Next step".
 | Server code cuts out the section | Send the whole 10-K to the LLM | Token cost |
 | Sections come in chunks | Truncate | A cut-off risk could look removed |
 | `not_found` is a normal result; broken requests raise | Everything raises | The agent can tell the two apart |
+| MCP server down: `failed`, no model call | `not_found`; calling the model with no tools | Our failure, not SEC's; no cost, no unsourced answer |
+| Code picks the filing for `latest` / `previous` / year | The model picks | A wrong year would look like success and never be retried. Revisit if picks look odd |
+| Code creates `Source`s from chunks, id `accession:section:chunk` | The model reports its sources | It cannot invent ids |
+| Keep the 5-call limit; record "Read X of Y chunks" | Code reads every chunk | Revisit after testing if risks are missed |
+| Synthesizer gets the research agent's summary; sources keep full text | Send all chunk text | Cheaper; switch if the summary drops risks |
+| Model is offered a tool with `chunk` only | Offer the real tool and overwrite the arguments | The model wrongly reported it had chosen the filing |
+| Retry one model call (`max_retries=0`) | Retry the whole sub-task | Keeps chunks already read. **Claude's choice; I have not confirmed it** |
 
-## State of the code (16 tests pass)
-- Done: `agents/schemas.py`, `app/state.py`, `agents/planner.py`, `app/graph.py`,
-  `tools/mcp_server.py`, `tools/mcp_client.py`.
-- Stubs: `agents/researcher.py`, `agents/synthesizer.py`, the research and job routes in `app/main.py`.
-- Not yet tried against the real services: the Planner's model call and the server's SEC requests.
-- Uncommitted: the MCP server, client, their tests, config, `.env.example`, README.
+## State of the code (21 tests pass)
+- Done: schemas, state, Planner, routing, MCP server and client, research agent (`agents/researcher.py`).
+- Stubs: `agents/synthesizer.py`, the research and job routes in `app/main.py`.
+- Tried for real: Planner, research agent (Apple Risk Factors, about 23 s), SEC, LangSmith.
+- LangSmith account is on AWS US: `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com`.
+
+## Measured (latest 10-K, chunks of 20,000 characters)
+| Company | Risk Factors | MD&A |
+|---|---|---|
+| AAPL | 5 | 1 |
+| MSFT | 5 | 3 |
+| JPM | 6 (over the 5-call limit) | not found by our code; cause not checked |
 
 ## Next step
-The research agent. Open question, not yet answered: if the MCP server is down
-(`mcp_tools_session()` yields `[]`), record `failed` or `not_found`, and call the LLM or not?
-Still to settle: how `latest`/`previous` is resolved and how `Source`s are collected.
-Then write the skeleton. Notes for it:
-- It must advance `next_task`, or the graph repeats the same task until the recursion limit.
-- Use `mcp_tools_session()`; the `load_tools` mentioned in the stub's TODO no longer exists.
+The Synthesizer. Options first, then the skeleton.
 
 Open small items:
 - The Planner prompt does not say a comparison needs both `latest` and `previous`.
 - I still owe an answer: with `max_retries=0` plus `with_retry`, what is retried, and when is retrying pointless?
-- I need to add `SEC_USER_AGENT` to `.env`; then try one real company.
-- LangSmith rejected my key (401) when last tried.
+- Loom question to practise: "If the fourth chunk fails, what happens to the first three?"
+- A 60-second timeout still loses everything read for that sub-task.
+- The source check proves an id exists, not that the chunk supports the claim.
+- JPM MD&A: check why, or list it as a limitation in the README.
+- LangSmith notice: the old run-query endpoint ends 2027-02-15. No project code uses it; use `client.runs.query()` if we ever read traces.
 
-After that: Synthesizer, API and job model, logging, tracing, golden set and runner,
+After that: API and job model, logging, trace screenshot, golden set and runner,
 Docker check, README, notes, parallel switch.
