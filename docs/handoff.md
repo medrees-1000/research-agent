@@ -46,10 +46,14 @@ Read this first, then continue from "Next step".
 | `Finding` records company, period, section | Leave the sub-task id only | The report must be readable by a person |
 | Code writes the report's `message` (limitations, dropped claims, no answer) | The model writes it | The model cannot leave a limitation out |
 | Synthesizer uses `method="json_schema"` | Forced tool calling | Not fully supported with thinking on the Synthesizer model |
+| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
+| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
+| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
 
-## State of the code (26 tests pass)
-- Done: the whole graph (Planner, research agent, Synthesizer, routing), MCP server and client.
-- Stubs: the research and job routes in `app/main.py`, `eval/run_eval.py`.
+## State of the code (37 tests pass)
+- Done: the whole graph, MCP server and client, API, job store, request logging.
+- Stubs: `eval/run_eval.py`; `eval/golden_set.yaml` is empty.
+- One real question through the API: `done` in 71 s, 9 claims.
 - LangSmith account is on AWS US: `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com`.
 
 ## Measured
@@ -64,7 +68,8 @@ First full run, "How did Apple's risks change from last year?": 64 s (Planner 1.
 | JPM | 6 (over the 5-call limit) | not found by our code; cause not checked |
 
 ## Next step
-API and job model (`POST /research`, `GET /jobs/{job_id}`, error handling). Options first.
+The golden set (I write at least 5 questions) and the eval runner (Claude writes the plumbing).
+First choice: how a result is scored.
 
 Open small items:
 - Speed: try parallel research agents first, then consider caching (Anthropic prompt caching
@@ -76,6 +81,7 @@ Open small items:
 - A 60-second timeout still loses everything read for that sub-task.
 - The source check proves an id exists, not that the chunk supports the claim.
 - JPM MD&A: check why, or list it as a limitation in the README.
+- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
 - LangSmith: the old run-query endpoint ends 2027-02-15. No project code uses it; use `client.runs.query()` if we ever read traces.
 
-After that: logging, trace screenshot, golden set and runner, Docker check, README, notes, parallel switch.
+After that: trace screenshot, Docker check, README, notes, parallel switch.

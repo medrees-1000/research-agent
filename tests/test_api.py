@@ -103,3 +103,17 @@ def test_only_two_jobs_run_at_once(monkeypatch):
 
     assert peak == jobs.MAX_RUNNING_JOBS == 2
     assert statuses == ["done"] * 5
+
+
+def test_requests_are_logged_with_route_status_and_job_id(monkeypatch, caplog):
+    from app import main
+
+    caplog.set_level("INFO", logger="app.main")
+    job_id = submit(monkeypatch, FakeGraph).json()["job_id"]
+    monkeypatch.setattr(main.jobs, "get", lambda job_id: 1 / 0)
+    client.get("/jobs/x")
+
+    lines = [r.getMessage() for r in caplog.records if r.getMessage().startswith("request ")]
+    assert f"route=/research status=202" in lines[0] and f"job_id={job_id}" in lines[0]
+    assert "route=/jobs/{job_id} status=200" in lines[1] and f"job_id={job_id}" in lines[1]
+    assert "status=500" in lines[2] and "duration_ms=" in lines[2]

@@ -1,8 +1,9 @@
 """FastAPI entry point. /healthz works; the research routes are yours to build."""
 
 import logging
+import time
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -59,8 +60,29 @@ async def unhandled_exception_handler(request, exc: Exception) -> JSONResponse:
     return JSONResponse(status_code=500, content=payload.model_dump(mode="json"))
 
 
-# Request logging comes later (Claude's part).
 logger = logging.getLogger(__name__)
+
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    """One line per request. Tool errors are logged by the job, under the same job_id."""
+    start = time.perf_counter()
+    status = 500  # stays 500 if call_next raises: that reply is built outside this function
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        route = request.scope.get("route")
+        job_id = getattr(request.state, "job_id", None) or request.path_params.get("job_id")
+        logger.info(
+            "request method=%s route=%s status=%s duration_ms=%.0f job_id=%s",
+            request.method,
+            route.path if route else request.url.path,
+            status,
+            (time.perf_counter() - start) * 1000,
+            job_id or "-",
+        )
 
 
 @app.get("/healthz", response_model=HealthResponse)
@@ -72,8 +94,10 @@ async def healthz() -> HealthResponse:
 async def create_research(
     request: ResearchRequest,
     background_tasks: BackgroundTasks,
+    http_request: Request,
 ) -> JobCreatedResponse:
     job_id = jobs.create(request.question)
+    http_request.state.job_id = job_id  # for the request log
     background_tasks.add_task(jobs.run, job_id)
     return JobCreatedResponse(job_id=job_id, status=JobStatus.QUEUED)
 
