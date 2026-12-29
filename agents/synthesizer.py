@@ -28,6 +28,7 @@ Rules:
 - Never call a risk "removed" if a section was only partly read.
 - If the filings do not answer the question, say so.
 - Provide no investment advice.
+- When the summaries say why a figure changed or what drove it, include that reason with the figure.
 - Write about the filings themselves and never mention summaries. A topic you were not told about is not proof that a filing omits or removed it.
 """
 

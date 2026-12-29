@@ -76,7 +76,10 @@ async def planner_node(state: ResearchState) -> dict:
     
     
     plan = await _build_llm().ainvoke(messages)
-    raw_tasks = plan.sub_tasks[:2] if is_replan else plan.sub_tasks
+    # reading a section again returns the same chunks, so never plan one twice (failures may retry)
+    done = {(f.company, f.period, f.section) for f in findings if f.status != "failed"}
+    new_tasks = [t for t in plan.sub_tasks if (t.company, t.period, t.section) not in done]
+    raw_tasks = new_tasks[:2] if is_replan else new_tasks
     visit_num = loop_count + 1 if is_replan else 0
     sub_tasks = [
         task.model_copy(update={"id": f"loop{visit_num}_t{i + 1}"})

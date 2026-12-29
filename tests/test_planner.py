@@ -24,3 +24,16 @@ def test_second_visit(monkeypatch):
     assert not set(ids) & {"1", "2", "3"}
     assert update["next_task"] == 0
     assert update["loop_count"] == 1
+
+
+def test_second_visit_skips_sections_already_read(monkeypatch):
+    monkeypatch.setattr(planner, "_build_llm", FakeLLM)  # plans AAPL latest mdna
+    read = Finding(sub_task_id="1", status="ok", company="AAPL", period="latest", section="mdna")
+    failed = read.model_copy(update={"status": "failed"})
+
+    def plan(finding):
+        state = {"question": "q", "findings": [finding], "missing": ["x"]}
+        return asyncio.run(planner.planner_node(state))
+
+    assert plan(read)["sub_tasks"] == [] and plan(read)["loop_count"] == 1
+    assert len(plan(failed)["sub_tasks"]) == 2

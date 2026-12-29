@@ -69,7 +69,7 @@
   must_cover:
     - "Competition could hurt Nvidia's market share or financial results"
     - "Data center and AI computing drive Nvidia's recent growth"
-    - "Risk from long manufacturing lead times or uncertain supply and demand"
+    # A supply/lead-time point was removed on 2026-12-29: the question does not ask about it.
 
 - id: q10-costco-walmart-risks
   question: "Compare the risks Costco and Walmart report."

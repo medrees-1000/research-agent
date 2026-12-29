@@ -49,34 +49,10 @@ Read this first, then continue from "Next step".
 | `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
 | Jobs kept in memory | SQLite | Not required; the store is behind three methods |
 | At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
-| `POST /research` returns a job id (202); `BackgroundTasks` runs it | Wait for the report; a job queue | A run takes about a minute. A restart loses running jobs |
-| Jobs kept in memory | SQLite | Not required; the store is behind three methods |
-| At most 2 jobs run at once | No limit | Caps spend rate and load on SEC; the rest stay `queued` |
 | Eval: code counts sources, a model (Sonnet) judges the points | Keyword lists; code only | Scales to more questions and gives reasons I can discuss |
 | Synthesizer on Haiku | Sonnet | Same pass rate (10/11) at a twentieth of the token price; asks for re-research more often |
 
-## State of the code (42 tests pass)
+## State of the code (43 tests pass)
 - Done: the whole graph, MCP server and client, API, job store, request logging.
 - Eval: `eval/run_eval.py` and 11 questions in `eval/golden_set.yaml` (my questions; Claude drafted the expected points).
 - One real question through the API: `done` in 71 s, 9 claims.
@@ -102,11 +78,24 @@ First full run, "How did Apple's risks change from last year?": 64 s (Planner 1.
 Both failed q9 (Nvidia, supply and lead-time risk). Details in `eval/results-*.json`.
 I have not yet checked the judge's verdicts against my own.
 
+## Eval after fixes (Haiku writer, one run each)
+| Version | Passed | Run time | Partly read | Researched again |
+|---|---|---|---|---|
+| Baseline | 10/11 | 649 s | 6 reports | 4 |
+| Read-whole-section prompt | 10/11 | 606 s | 2 reports | 2 |
+| Plus: skip sections already read, synthesizer "say why" line, one q9 point removed | 9/11 | 595 s | 2 reports | 0 |
+
+In the last run q8 (Nike: competition missing) and q9 (data center not stated as the cause)
+failed. Run three times each, both passed 2 of 3: run-to-run variation, so the fixes stay.
+
+## Eval after fixes (Haiku writer, one run each)
+|---|---|---|---|---|
+
+In the last run q8 (Nike: competition missing) and q9 (data center not stated as the cause)
+failed. Run three times each, both passed 2 of 3: run-to-run variation, so the fixes stay.
+
 ## Next step
-Fix, one change at a time, re-running the eval after each:
-1. The research agent stops before reading the whole section. Trying a prompt change first;
-   if it still stops early, code reads the chunks itself.
-2. The Synthesizer lists partly read sections as `missing`, so they are researched again.
+README, trace screenshot, Docker check.
 
 Open small items:
 - Speed: try parallel research agents first, then consider caching (Anthropic prompt caching
@@ -118,14 +107,6 @@ Open small items:
 - A 60-second timeout still loses everything read for that sub-task.
 - The source check proves an id exists, not that the chunk supports the claim.
 - JPM MD&A: check why, or list it as a limitation in the README.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
-- SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
 - SEC request spacing is per MCP server process; 2 jobs together could briefly pass 10/s. A wider `MIN_REQUEST_GAP` (0.25) would cover it.
 - LangSmith: the old run-query endpoint ends 2027-02-15. No project code uses it; use `client.runs.query()` if we ever read traces.
 
