@@ -40,32 +40,42 @@ Read this first, then continue from "Next step".
 | Keep the 5-call limit; record "Read X of Y chunks" | Code reads every chunk | Revisit after testing if risks are missed |
 | Synthesizer gets the research agent's summary; sources keep full text | Send all chunk text | Cheaper; switch if the summary drops risks |
 | Model is offered a tool with `chunk` only | Offer the real tool and overwrite the arguments | The model wrongly reported it had chosen the filing |
-| Retry one model call (`max_retries=0`) | Retry the whole sub-task | Keeps chunks already read. **Claude's choice; I have not confirmed it** |
+| Retry one model call (`max_retries=0`) | Retry the whole sub-task | Keeps chunks already read; if it still fails after a retry, the cause is probably something else |
+| Bad citation: remove the id; drop a claim with none left and record it | Keep as "unverified"; ask the model to rewrite | Every claim stays cited. Measure drops first, add a retry if good points are lost |
+| `missing` is written by the model as sentences, limited by the prompt | Code lists failures; structured fields checked by code | The model can catch a bad plan; one trip caps a mistake. Add the code check if it asks for useless things |
+| `Finding` records company, period, section | Leave the sub-task id only | The report must be readable by a person |
+| Code writes the report's `message` (limitations, dropped claims, no answer) | The model writes it | The model cannot leave a limitation out |
+| Synthesizer uses `method="json_schema"` | Forced tool calling | Not fully supported with thinking on the Synthesizer model |
 
-## State of the code (21 tests pass)
-- Done: schemas, state, Planner, routing, MCP server and client, research agent (`agents/researcher.py`).
-- Stubs: `agents/synthesizer.py`, the research and job routes in `app/main.py`.
-- Tried for real: Planner, research agent (Apple Risk Factors, about 23 s), SEC, LangSmith.
+## State of the code (26 tests pass)
+- Done: the whole graph (Planner, research agent, Synthesizer, routing), MCP server and client.
+- Stubs: the research and job routes in `app/main.py`, `eval/run_eval.py`.
 - LangSmith account is on AWS US: `LANGSMITH_ENDPOINT=https://aws.api.smith.langchain.com`.
 
-## Measured (latest 10-K, chunks of 20,000 characters)
-| Company | Risk Factors | MD&A |
+## Measured
+First full run, "How did Apple's risks change from last year?": 64 s (Planner 1.4, research
+28.5 + 21.9, Synthesizer 11.9). Haiku 61k in / 13k out; Sonnet 8.4k in / 1.6k out.
+8 claims, none dropped, no trip back. AI and supply changes match the filing text.
+
+| Latest 10-K, chunks of 20,000 characters | Risk Factors | MD&A |
 |---|---|---|
-| AAPL | 5 | 1 |
+| AAPL | 5 (previous year 4) | 1 |
 | MSFT | 5 | 3 |
 | JPM | 6 (over the 5-call limit) | not found by our code; cause not checked |
 
 ## Next step
-The Synthesizer. Options first, then the skeleton.
+API and job model (`POST /research`, `GET /jobs/{job_id}`, error handling). Options first.
 
 Open small items:
-- The Planner prompt does not say a comparison needs both `latest` and `previous`.
+- Speed: try parallel research agents first, then consider caching (Anthropic prompt caching
+  for re-sent chunks; saved findings for repeat questions). SEC fetching is only about 1-2 s.
+- The trip back to the Planner and the dropped-claim path have not happened in a real run.
+- The Planner prompt does not say a comparison needs both `latest` and `previous` (it did in the first run).
 - I still owe an answer: with `max_retries=0` plus `with_retry`, what is retried, and when is retrying pointless?
 - Loom question to practise: "If the fourth chunk fails, what happens to the first three?"
 - A 60-second timeout still loses everything read for that sub-task.
 - The source check proves an id exists, not that the chunk supports the claim.
 - JPM MD&A: check why, or list it as a limitation in the README.
-- LangSmith notice: the old run-query endpoint ends 2027-02-15. No project code uses it; use `client.runs.query()` if we ever read traces.
+- LangSmith: the old run-query endpoint ends 2027-02-15. No project code uses it; use `client.runs.query()` if we ever read traces.
 
-After that: API and job model, logging, trace screenshot, golden set and runner,
-Docker check, README, notes, parallel switch.
+After that: logging, trace screenshot, golden set and runner, Docker check, README, notes, parallel switch.

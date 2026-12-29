@@ -60,7 +60,9 @@ class Finding(BaseModel):
     summary: str = ""
     source_ids: list[str] = Field(default_factory=list)
     error: str | None = None 
-
+    company: str | None = None 
+    period: Literal["latest", "previous"] | int | None = None
+    section: str | None = None 
 
 class Claim(BaseModel):
     """One statement in the report.

@@ -134,6 +134,9 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
             return (
                 Finding(
                     sub_task_id=task.id,
+                    company=task.company,
+                    period=task.period,
+                    section=task.section,
                     status="failed",
                     summary="",
                     source_ids=[],
@@ -150,6 +153,9 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
             return (
                 Finding(
                     sub_task_id=task.id,
+                    company=task.company,
+                    period=task.period,
+                    section=task.section,
                     status="not_found",
                     summary="",
                     source_ids=[],
@@ -261,6 +267,9 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
         return (
             Finding(
                 sub_task_id=task.id,
+                company=task.company,
+                period=task.period,
+                section=task.section,
                 status="failed" if tool_error else "not_found",
                 summary="",
                 error=tool_error,
@@ -281,6 +290,9 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
     return (
         Finding(
             sub_task_id=task.id,
+            company=task.company,
+            period=task.period,
+            section=task.section,
             status=status,
             summary=summary,
             source_ids=[s.id for s in sources],
@@ -311,6 +323,9 @@ async def researcher_node(state: ResearchState) -> dict:
         logger.exception("Research sub-task %s failed", task.id)
         finding = Finding(
             sub_task_id=task.id,
+            company=task.company,
+            period=task.period,
+            section=task.section,
             status="failed",
             summary="",
             source_ids=[],

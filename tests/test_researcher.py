@@ -135,3 +135,13 @@ def test_made_up_source_id_is_removed(monkeypatch):
     summary = run_node()["findings"][0].summary
 
     assert summary == "Real [new:mdna:0], fake [unknown source]"
+
+
+def test_named_year_is_recorded_on_the_finding(monkeypatch):
+    monkeypatch.setattr(researcher, "mcp_tools_session", fake_session([]))
+    task = TASK.model_copy(update={"period": 2025})
+
+    update = asyncio.run(researcher.researcher_node({"sub_tasks": [task], "next_task": 0}))
+
+    finding = update["findings"][0]
+    assert (finding.company, finding.period, finding.section) == ("AAPL", 2025, "mdna")
