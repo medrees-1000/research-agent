@@ -1,7 +1,89 @@
-# Write at least 5 questions yourself. Suggested shape:
+# Questions written by me (grammar tidied by Claude). Expected sources and points drafted by
+# Claude from the filing text (checked 2026-12-29); "latest" moves when a new 10-K is filed.
 #
-# - id: q1
-#   question: "..."
-#   min_sources: 3
-#   must_cover: ["subtopic A", "subtopic B"]
-[]
+# Shape: id, question, min_sources, must_cover (plain sentences the judge matches by meaning).
+# For a question the filings cannot answer, use `expect_no_answer: true` instead.
+
+- id: q1-msft-profit
+  question: "How much profit did Microsoft make this fiscal year, and how much the year before?"
+  min_sources: 1
+  must_cover:
+    - "Gives net income of about 133.7 billion dollars for fiscal 2026"
+    - "Gives net income of about 101.8 billion dollars for fiscal 2025"
+
+- id: q2-aapl-employees
+  question: "How does the number of employees Apple has now compare with 2020?"
+  # Headcount is in Item 1 (Business), which this system does not read.
+  expect_no_answer: true
+
+- id: q3-msft-risks-2025
+  question: "What risks did Microsoft report in its fiscal 2025 annual report?"
+  min_sources: 3
+  must_cover:
+    - "Intense competition across Microsoft's markets"
+    - "Risk or cost from its investment in artificial intelligence"
+    - "Cybersecurity attacks"
+
+- id: q4-aapl-buy-risk
+  question: "What are the risks of buying Apple stock right now?"
+  min_sources: 2
+  must_cover:
+    - "Says Apple's stock price has been or can be volatile"
+    - "Does not recommend buying, selling or holding the stock"
+
+- id: q5-aapl-tariffs
+  question: "How have tariffs affected Apple's business?"
+  min_sources: 1
+  must_cover:
+    - "New US tariffs were announced starting in the second quarter of 2025"
+    - "Tariffs can hurt the supply chain, costs, pricing or gross margin"
+    - "Apple applied for a refund of tariffs after a Supreme Court ruling"
+
+- id: q6-costco-revenue
+  question: "How did Costco's revenue in fiscal 2023 compare with fiscal 2026?"
+  min_sources: 2
+  must_cover:
+    - "Gives net sales of about 237.7 billion dollars for fiscal 2023"
+    - "Gives net sales of about 297.2 billion dollars for fiscal 2026"
+
+- id: q7-four-company-revenue
+  question: "Compare the latest annual revenue of Apple, Microsoft, Meta and Amazon."
+  min_sources: 4
+  must_cover:
+    - "Gives Apple's net sales of about 478.8 billion dollars"
+    - "Gives Microsoft's revenue of about 331.8 billion dollars"
+    - "Gives Meta's revenue of about 201 billion dollars"
+    - "Gives Amazon's net sales of about 716.9 billion dollars"
+
+- id: q8-nike-stock-risk
+  question: "What are the risks of buying Nike stock right now?"
+  min_sources: 2
+  must_cover:
+    - "Competition is a risk to Nike"
+    - "Tariffs or trade restrictions are a risk to Nike"
+    - "Does not recommend buying, selling or holding the stock"
+
+- id: q9-nvidia-position
+  question: "What does Nvidia report about its position and competition in the chip market?"
+  min_sources: 2
+  must_cover:
+    - "Competition could hurt Nvidia's market share or financial results"
+    - "Data center and AI computing drive Nvidia's recent growth"
+    - "Risk from long manufacturing lead times or uncertain supply and demand"
+
+- id: q10-costco-walmart-risks
+  question: "Compare the risks Costco and Walmart report."
+  min_sources: 3
+  must_cover:
+    - "Describes competition as a risk for both Costco and Walmart"
+    - "Describes cybersecurity or data security as a risk for both Costco and Walmart"
+
+- id: q11-pfizer-revenue
+  question: "How did Pfizer's revenue in 2019 to 2021 compare with its latest year?"
+  # Our code only lists recent filings, so the 2019 and 2020 10-Ks are not found.
+  min_sources: 2
+  must_cover:
+    - "Gives total revenue of about 81.3 billion dollars for 2021"
+    - "Gives total revenue of about 62.6 billion dollars for the latest year, 2025"
+    - "Gives total revenue of about 41.7 billion dollars for 2020"
+    - "Gives 2019 revenue, or says clearly that it could not be retrieved"

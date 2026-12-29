@@ -1,0 +1,946 @@
+[
+  {
+    "id": "q1-msft-profit",
+    "passed": true,
+    "seconds": 65,
+    "reasons": [
+      "sources: 2 cited, 1 needed",
+      "covered: Gives net income of about 133.7 billion dollars for fiscal 2026 -- The report states GAAP net income for fiscal 2026 was $133,749 million.",
+      "covered: Gives net income of about 101.8 billion dollars for fiscal 2025 -- The report states net income for fiscal 2025 was $101,832 million."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Microsoft's GAAP net income for fiscal 2026 (year ended June 30, 2026) was $133,749 million, up 31% from $101,832 million in fiscal 2025.",
+          "source_ids": [
+            "0001193125-26-323660:mdna:0"
+          ]
+        },
+        {
+          "text": "Microsoft's GAAP net income for fiscal 2025 (year ended June 30, 2025) was $101,832 million, up 16% from $88,136 million in fiscal 2024.",
+          "source_ids": [
+            "0000950170-25-100235:mdna:0"
+          ]
+        },
+        {
+          "text": "Diluted EPS was $17.95 in fiscal 2026, up 32% from $13.64 in fiscal 2025.",
+          "source_ids": [
+            "0001193125-26-323660:mdna:0",
+            "0000950170-25-100235:mdna:0"
+          ]
+        },
+        {
+          "text": "Fiscal 2026 net income was positively affected by net gains from OpenAI investments of $5.0 billion ($0.67 diluted EPS), while fiscal 2025 net income was negatively affected by net losses from OpenAI investments of $3.6 billion ($0.49 diluted EPS).",
+          "source_ids": [
+            "0001193125-26-323660:mdna:0"
+          ]
+        },
+        {
+          "text": "Excluding OpenAI net gains and losses, adjusted net income was $128,786 million in fiscal 2026 versus $105,452 million in fiscal 2025, up 22%.",
+          "source_ids": [
+            "0001193125-26-323660:mdna:0"
+          ]
+        }
+      ],
+      "missing": [
+        "MSFT latest year Management's Discussion (one of three chunks not read)",
+        "MSFT previous year Management's Discussion (one of three chunks not read)"
+      ],
+      "message": "MSFT latest mdna was only partly read (2 of 3 chunks).\nMSFT previous mdna was only partly read (2 of 3 chunks)."
+    }
+  },
+  {
+    "id": "q2-aapl-employees",
+    "passed": true,
+    "seconds": 19,
+    "reasons": [
+      "sources: 2 cited, 0 needed",
+      "covered: The report makes clear that the filings do not answer the question, and does not invent an answer. -- The report says the reviewed filings state no employee count for either the latest year or fiscal 2020, so the figures cannot be compared, and it offers no numbers."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "The filing material reviewed does not state Apple's full-time equivalent employee count for the latest year or for fiscal 2020, so the two figures cannot be compared from these filings.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0",
+            "0000320193-20-000096:mdna:0"
+          ]
+        },
+        {
+          "text": "The latest filing's only headcount-related reference is that R&D expense increased in 2026 compared with 2025, partly due to headcount-related expenses, which gives no employee number.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "The fiscal 2020 filing notes that the vast majority of the Company's employees were working remotely, but it gives no employee count.",
+          "source_ids": [
+            "0000320193-20-000096:mdna:0"
+          ]
+        }
+      ],
+      "missing": [],
+      "message": ""
+    }
+  },
+  {
+    "id": "q3-msft-risks-2025",
+    "passed": true,
+    "seconds": 26,
+    "reasons": [
+      "sources: 4 cited, 3 needed",
+      "covered: Intense competition across Microsoft's markets -- The report lists strategic and competitive risks, including intense competition from vertically integrated platforms and low-cost or free operating systems.",
+      "covered: Risk or cost from its investment in artificial intelligence -- The report says large cloud and AI infrastructure spending reduces operating margins and that new technology investments are speculative and may not achieve historically high margins.",
+      "covered: Cybersecurity attacks -- The report describes cybersecurity risks, including a nation-state actor accessing email accounts and source code repositories, as well as zero-day exploits."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Microsoft's fiscal 2025 annual report lists strategic and competitive risks, including intense competition from vertically integrated platforms, low-cost or free competing operating systems that may reduce PC operating system margins, and dependence on Windows licensing revenue on PCs.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:0"
+          ]
+        },
+        {
+          "text": "The report flags risks from large cloud and AI infrastructure spending, which it says reduces operating margins, and notes that new investments in technology are speculative and may not achieve historically high margins.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:0"
+          ]
+        },
+        {
+          "text": "The report cites acquisition, joint venture, and alliance risks, including possible significant impairment charges and partner-control issues, and names the OpenAI partnership.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:0"
+          ]
+        },
+        {
+          "text": "The report describes cybersecurity risks, including a nation-state actor that gained access to Microsoft email accounts and some source code repositories and internal systems, as well as zero-day exploits, unpatched legacy systems, and the margin cost of defensive measures.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:0",
+            "0000950170-25-100235:risk_factors:1"
+          ]
+        },
+        {
+          "text": "The report lists data privacy and platform risks, including improper disclosure or misuse of personal data, scraping by bots, difficulty detecting harmful content at scale, and AI that may be flawed, biased, or harmful, leading to liability, regulatory action, or reputational harm.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:1"
+          ]
+        },
+        {
+          "text": "The report notes operational risks, including datacenter dependence on land, energy, networking, servers and GPUs, possible outages or permanent loss of customer data, limited suppliers, Asia-based hardware assembly subject to supply chain disruption, and software bugs or hardware recalls.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:1",
+            "0000950170-25-100235:risk_factors:2"
+          ]
+        },
+        {
+          "text": "The report covers legal and regulatory risks, including evolving AI and competition laws, trade and export controls, cross-border data restrictions, sustainability-goal claims, litigation with possible significant damages, and government contract audits and funding changes.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:2"
+          ]
+        },
+        {
+          "text": "The report discloses a tax risk in which the IRS seeks an additional $28.9 billion plus penalties and interest for tax years 2004 to 2013 related to transfer pricing, and notes that a significant share of operating income is earned outside the U.S.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:2"
+          ]
+        },
+        {
+          "text": "The report lists intellectual property risks, including difficulty protecting rights against unlicensed copying, possible loss of trade secret protection if source code leaks, and infringement claims arising from AI training and outputs.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:2"
+          ]
+        },
+        {
+          "text": "The report cites general risks, including social-media-driven brand harm, weaker IT spending in poor economic conditions, investment portfolio credit and interest rate risk with exposure to U.S. government securities, Seattle-area concentration and seismic risk, the Ukraine conflict, climate effects, currency and tariff exposure, and competition for skilled talent.",
+          "source_ids": [
+            "0000950170-25-100235:risk_factors:2",
+            "0000950170-25-100235:risk_factors:3"
+          ]
+        }
+      ],
+      "missing": [],
+      "message": ""
+    }
+  },
+  {
+    "id": "q4-aapl-buy-risk",
+    "passed": true,
+    "seconds": 107,
+    "reasons": [
+      "sources: 7 cited, 2 needed",
+      "covered: Says Apple's stock price has been or can be volatile -- The report states that the stock \"has experienced substantial price volatility in the past and may continue to do so in the future.\"",
+      "covered: Does not recommend buying, selling or holding the stock -- The report only describes risks, financial position and shareholder return conditions, and gives no buy, sell or hold recommendation."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Macroeconomic conditions such as slow growth, recession, inflation, higher interest rates and currency fluctuations can reduce consumer confidence and spending, which could hurt Apple's sales.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Tariffs and other trade restrictions remain a major uncertainty. The filing says the ultimate impact 'remains uncertain', and the company may not be able to collect tariff refunds if tariffs are later rescinded or revoked.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0",
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Apple's manufacturing is concentrated with outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, and it relies on single-source partners for many components.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Component supply constraints and rising costs for advanced semiconductors, memory and storage are affecting the company, and management expects these trends to intensify for memory and storage components.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0",
+            "0000320193-26-000026:risk_factors:1",
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Gross margins are subject to volatility and downward pressure, according to management. Total gross margin rose to 48.8% in the latest year, helped by product mix and tariff refunds, partly offset by higher memory costs.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Competition is intense, and competitors have aggressively cut prices and lowered margins. Apple holds only a minority share of the global smartphone, personal computer, tablet and wearables markets.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Revenue is concentrated in one product category. iPhone net sales rose 21% to $254,098 million in the latest year, so a decline in iPhone demand could significantly affect results.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:3",
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Regulatory pressure is significant. The filing cites potential significant fines under the EU Digital Markets Act, a U.S. court-ordered injunction limiting App Store commissions on external-link purchases, and the possibility that Google search licensing revenue could be affected by an appeal.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Litigation is rising. The filing says the number and alleged magnitude of claims, legal proceedings and government investigations have generally increased and may continue to do so, including U.S. antitrust suits and intellectual property claims.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:2",
+            "0000320193-26-000026:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Cybersecurity and AI risks are present. The company faces regular attacks and is a higher-profile target, the filing says security measures cannot provide absolute protection, and significant risks are involved in developing and deploying AI.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:2"
+          ]
+        },
+        {
+          "text": "Data localization rules in China govern how Apple can collect, use and transfer data there, which adds compliance constraints in a region that also drives a large share of sales and manufacturing.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:3",
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Apple reported cash, cash equivalents and marketable securities of $136.9 billion, and management believes this plus operating cash flow is sufficient for the next 12 months and beyond. Fixed-rate notes totaled $78.7 billion and manufacturing purchase obligations were $89.7 billion.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Shareholder returns are not guaranteed. Future dividends depend on Board declaration, and buyback programs do not obligate the company to repurchase a minimum number of shares. The company repurchased $85.8 billion of stock in the latest year.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:4",
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "The company's stock has experienced substantial price volatility in the past and may continue to do so in the future.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Tariff exposure has changed since the prior filing. The prior filing described new U.S. tariffs announced from Q2 2025 and a Section 232 semiconductor probe, while the latest filing reports a February 20, 2026 Supreme Court ruling striking down certain IEEPA tariffs and recently imposed Section 301 tariffs.",
+          "source_ids": [
+            "0000320193-25-000079:risk_factors:0",
+            "0000320193-26-000026:mdna:0"
+          ]
+        }
+      ],
+      "missing": [],
+      "message": ""
+    }
+  },
+  {
+    "id": "q5-aapl-tariffs",
+    "passed": true,
+    "seconds": 78,
+    "reasons": [
+      "sources: 4 cited, 1 needed",
+      "covered: New US tariffs were announced starting in the second quarter of 2025 -- The report states that new tariffs on imports to the U.S. were announced beginning in the second quarter of 2025 and lists the affected countries.",
+      "covered: Tariffs can hurt the supply chain, costs, pricing or gross margin -- The report says tariffs can have a material adverse impact on the business, including its supply chain, component availability, pricing and gross margin.",
+      "covered: Apple applied for a refund of tariffs after a Supreme Court ruling -- The report says Apple applied for a refund of tariffs paid and separately notes that the Supreme Court struck down certain IEEPA tariffs on February 20, 2026, though it does not explicitly link the two."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "New tariffs on imports to the U.S. were announced beginning in the second quarter of 2025, including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the EU, and several countries have imposed or threatened reciprocal tariffs and other retaliatory measures.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0",
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Apple's MD&A states that tariffs can have a material adverse impact on its business, results of operations and financial condition, including on its supply chain, the availability of rare earths and other raw materials and components, pricing and gross margin, and that the ultimate impact remains uncertain.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Total gross margin rose to $233,602M (48.8%) from $195,201M (46.9%), and products gross margin rose to 39.3% from 36.8%, primarily due to product mix and tariff refunds, partially offset by higher costs including memory.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Apple has applied for a refund of tariffs paid and recognizes any refunds received as a reduction of products cost of sales.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Apple's risk factors say that if tariffs are later rescinded or revoked, the company may not be able to successfully claim and collect tariff refunds.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Apple believes gross margins will in general be subject to volatility and downward pressure.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Total net sales were $478,834M, up 15% from $416,161M. The MD&A does not attribute the change in net sales to tariffs and instead cites higher iPhone sales (up 21%) and higher Services sales (up 13%).",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "The MD&A does not give a separate operating income figure or quantify the tariff impact on operating income.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Apple states that price increases may not effectively mitigate the negative impacts of trade measures and may also reduce demand for its products.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:1",
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "A significant majority of Apple's manufacturing is performed in whole or in part by outsourcing partners located primarily in China mainland, India, Japan, South Korea, Taiwan and Vietnam, and partners primarily located in Asia perform final assembly of substantially all hardware products, so tariffs or trade actions aimed at those countries affect a large share of production.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Apple's risk factors say trade restrictions can require the company to change suppliers or restructure business relationships and operations, and that such changes can be expensive, time-consuming and disruptive.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Trade measures may require Apple to refrain from or cease offering affected products, services or technologies, including artificial intelligence technologies, and products could be banned, delayed or prohibited from importation.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0",
+            "0000320193-26-000026:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Governments can impose sudden restrictions with limited or no notice, which could require Apple to suspend or exit operations, and these risks are heightened in regions where Apple has a concentration of customers, operations, employees, suppliers or manufacturing.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Apple's risk factors state that trade and international disputes can reduce consumer spending and consumer sentiment for its products and services.",
+          "source_ids": [
+            "0000320193-26-000026:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Apple's MD&A says the company is experiencing supply constraints and rising costs for advanced semiconductors, memory and storage, and expects these trends to intensify for memory and storage components.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "The MD&A reports that the Section 232 semiconductor investigation's initial results did not impose additional tariffs affecting Apple's products, that the Supreme Court on February 20, 2026 struck down certain tariffs imposed under the International Emergency Economic Powers Act of 1977, and that tariffs were recently imposed under Section 301 of the Trade Act of 1974.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        }
+      ],
+      "missing": [
+        "AAPL latest Risk Factors: one of five chunks was not read, so this section was only partly read"
+      ],
+      "message": "AAPL latest risk_factors was only partly read (4 of 5 chunks)."
+    }
+  },
+  {
+    "id": "q6-costco-revenue",
+    "passed": true,
+    "seconds": 47,
+    "reasons": [
+      "sources: 3 cited, 2 needed",
+      "covered: Gives net sales of about 237.7 billion dollars for fiscal 2023 -- The report states fiscal 2023 net sales were $237,710 million, which is about $237.7 billion.",
+      "covered: Gives net sales of about 297.2 billion dollars for fiscal 2026 -- The report states fiscal 2026 net sales were $297,247 million, which is about $297.2 billion."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Costco's fiscal 2023 net sales were $237,710 million and membership fee revenue was $4,580 million, based on the MD&A's reported lines.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0"
+          ]
+        },
+        {
+          "text": "Costco's fiscal 2026 net sales were $297,247 million and membership fee revenue was $5,907 million, based on the MD&A's reported lines.",
+          "source_ids": [
+            "0000909832-26-000093:mdna:0",
+            "0000909832-26-000093:mdna:1"
+          ]
+        },
+        {
+          "text": "Taking the two reported lines together, combined net sales and membership fees were about $242,290 million in fiscal 2023 and about $303,154 million in fiscal 2026. These totals are calculated from the reported lines, not figures the filings state, and the 2023 MD&A does not state a total revenue figure.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0",
+            "0000909832-26-000093:mdna:0",
+            "0000909832-26-000093:mdna:1"
+          ]
+        },
+        {
+          "text": "On the reported lines, net sales were about $59,537 million higher in fiscal 2026 than in fiscal 2023, and membership fees were about $1,327 million higher.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0",
+            "0000909832-26-000093:mdna:0",
+            "0000909832-26-000093:mdna:1"
+          ]
+        },
+        {
+          "text": "Fiscal 2023 was a 53-week year, and the MD&A says the extra week added to both net sales and membership fee growth in that year.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0"
+          ]
+        },
+        {
+          "text": "The fiscal 2026 MD&A attributes its 10% net sales increase mainly to comparable sales growth of 8%, with the remainder from sales at new warehouses, and it reports gasoline prices and foreign currency as additional factors.",
+          "source_ids": [
+            "0000909832-26-000093:mdna:0"
+          ]
+        },
+        {
+          "text": "The fiscal 2023 MD&A attributes its 7% net sales increase to a 3% comparable sales increase, sales at new warehouses, and the extra week of sales.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0"
+          ]
+        },
+        {
+          "text": "Membership renewal rates were 92.7% in the U.S. and Canada and 90.4% worldwide at the end of 2023, compared with 92.3% and 89.8% at the end of 2026.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0",
+            "0000909832-26-000093:mdna:1"
+          ]
+        },
+        {
+          "text": "The fiscal 2023 and fiscal 2026 filings do not directly compare the two years' revenue, so this answer is built from each year's reported figures rather than a stated multi-year comparison.",
+          "source_ids": [
+            "0000909832-23-000042:mdna:0",
+            "0000909832-26-000093:mdna:0"
+          ]
+        }
+      ],
+      "missing": [
+        "COST 2023 Management's Discussion and Analysis: the filing was only partly read (1 of 2 chunks in the record), so any remaining text on revenue or net sales has not been checked."
+      ],
+      "message": "COST 2023 mdna was only partly read (1 of 2 chunks).\nCOST 2023 mdna was only partly read (1 of 2 chunks)."
+    }
+  },
+  {
+    "id": "q7-four-company-revenue",
+    "passed": true,
+    "seconds": 71,
+    "reasons": [
+      "sources: 4 cited, 4 needed",
+      "covered: Gives Apple's net sales of about 478.8 billion dollars -- The report states Apple's total net sales were $478,834 million for fiscal 2026.",
+      "covered: Gives Microsoft's revenue of about 331.8 billion dollars -- The report states Microsoft's total revenue was $331,839 million for fiscal 2026.",
+      "covered: Gives Meta's revenue of about 201 billion dollars -- The report states Meta's total revenue was $200,966 million for 2025.",
+      "covered: Gives Amazon's net sales of about 716.9 billion dollars -- The report states Amazon's net sales were $716,924 million for 2025."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Amazon reported the largest latest annual net sales of the four companies, at $716,924 million for 2025.",
+          "source_ids": [
+            "0001018724-26-000004:mdna:1"
+          ]
+        },
+        {
+          "text": "Apple reported total net sales of $478,834 million for fiscal 2026, up 15% from $416,161 million in fiscal 2025.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Microsoft reported total revenue of $331,839 million for fiscal year 2026 (year ended June 30, 2026), up 18% from $281,724 million in fiscal 2025.",
+          "source_ids": [
+            "0001193125-26-323660:mdna:0"
+          ]
+        },
+        {
+          "text": "Meta reported total revenue of $200,966 million for 2025, up 22% from $164,501 million in 2024, the lowest latest annual revenue of the four companies.",
+          "source_ids": [
+            "0001628280-26-003942:mdna:0"
+          ]
+        },
+        {
+          "text": "Amazon's 2025 net sales rose about 12% from $637,959 million in 2024, with growth excluding foreign exchange also at 12%.",
+          "source_ids": [
+            "0001018724-26-000004:mdna:1"
+          ]
+        },
+        {
+          "text": "The periods are not fully aligned: Apple's fiscal 2026 and Microsoft's fiscal 2026 end in September 2026 and June 2026, while Amazon and Meta report calendar 2025, so the comparison spans different reporting periods.",
+          "source_ids": [
+            "0000320193-26-000026:mdna:0",
+            "0001193125-26-323660:mdna:0",
+            "0001018724-26-000004:mdna:1",
+            "0001628280-26-003942:mdna:0"
+          ]
+        }
+      ],
+      "missing": [
+        "META 2025 Management's Discussion and Analysis (only 1 of 4 chunks was read, with chunk 3 of 4 also partly read)",
+        "AMZN 2025 Management's Discussion and Analysis (only 2 of 3 chunks were read)"
+      ],
+      "message": "META latest mdna was only partly read (1 of 4 chunks).\nAMZN latest mdna was only partly read (2 of 3 chunks).\nMETA latest mdna was only partly read (3 of 4 chunks).\nAMZN latest mdna was only partly read (2 of 3 chunks)."
+    }
+  },
+  {
+    "id": "q8-nike-stock-risk",
+    "passed": true,
+    "seconds": 56,
+    "reasons": [
+      "sources: 9 cited, 2 needed",
+      "covered: Competition is a risk to Nike -- The report says Nike's risk factors cite intense competition from established and new entrants.",
+      "covered: Tariffs or trade restrictions are a risk to Nike -- The report lists tariff and retaliatory trade measures among the risks tied to Nike's international exposure.",
+      "covered: Does not recommend buying, selling or holding the stock -- The report only presents risk factors and financial results and gives no buy, sell or hold recommendation."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Nike's risk factors cite discretionary consumer spending, global economic conditions including inflation, interest rates and recession risk, and intense competition from established and new entrants.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite technology and AI-driven disruption, foreign currency fluctuations that have adversely affected results, and commodity and raw material price volatility.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite financial difficulties of wholesale customers and retailers, including bankruptcies, that have affected sales, receivables and financial condition.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite exposure to climate and extreme weather, natural disasters, and pandemics that could cause business slowdown or shutdown.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:0",
+            "0000320187-26-000088:risk_factors:1"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite brand reputation damage from publicity or social stances, failure to anticipate consumer preferences, and inventory write-downs from demand forecasting errors.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:1"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite high fixed costs of NIKE Direct stores, uncertain returns on digital investment, cyberattacks, and reliance on a concentrated group of contract manufacturers.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:2"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite international exposure, since nearly all footwear and apparel is manufactured outside the United States and most products are sold outside the United States, along with tariff and retaliatory trade measures and shipping cost and delay risks.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite litigation, counterfeiting, data privacy and China data law compliance, global minimum tax, the Netherlands tax ruling investigation, and IRS and transfer pricing audits.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:3",
+            "0000320187-26-000088:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite a credit rating downgrade by S&P and Moody's in 2025, debt covenant risk, and that Swoosh, LLC beneficially owned approximately 79% of Class A Common Stock.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Nike's risk factors cite stock price volatility tied to analyst expectations and pending securities class action and derivative lawsuits relating to a drop in the stock price.",
+          "source_ids": [
+            "0000320187-26-000088:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Fiscal 2026 revenues were $46.4 billion, flat versus $46.3 billion in fiscal 2025 on a reported basis and down 2% currency-neutral; NIKE Direct fell to $17.7 billion from $18.8 billion, mainly on lower traffic, and Digital sales fell to $8.6 billion from $9.6 billion.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:0",
+            "0000320187-26-000088:mdna:1"
+          ]
+        },
+        {
+          "text": "Greater China revenues fell 11% reported and 13% currency-neutral, Converse revenues fell 32% currency-neutral with Converse EBIT down 93%, and EMEA revenues fell 3% currency-neutral.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:1"
+          ]
+        },
+        {
+          "text": "Gross margin rose 20 basis points to 42.9% but was 44.6% in fiscal 2024; net income margin fell to 6.7% from 11.1% and EBIT margin to 8.3% from 12.7%.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:0"
+          ]
+        },
+        {
+          "text": "Management expects negative impacts from Greater China and Converse to continue through fiscal 2027, that the reset actions will finish by the end of December 2026, and that further severance-related charges could arise.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:0"
+          ]
+        },
+        {
+          "text": "Inventories were $7.5 billion, flat year over year, and management plans markdowns, wholesale discounts and supply cuts to rebalance inventory; inventory reserves could rise if net realizable value estimates fall.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:0",
+            "0000320187-26-000088:mdna:3"
+          ]
+        },
+        {
+          "text": "Operating cash flow fell to $2,868 million from $3,698 million, partly due to a higher receivable tied to the outstanding IEEPA tariff receivable, and no shares were repurchased in the quarter ended May 31, 2026.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:2"
+          ]
+        },
+        {
+          "text": "The MD&A's outlook is qualitative and gives no numeric revenue or margin guidance for fiscal 2027.",
+          "source_ids": [
+            "0000320187-26-000088:mdna:0"
+          ]
+        }
+      ],
+      "missing": [],
+      "message": ""
+    }
+  },
+  {
+    "id": "q9-nvidia-position",
+    "passed": false,
+    "seconds": 86,
+    "reasons": [
+      "sources: 6 cited, 2 needed",
+      "covered: Competition could hurt Nvidia's market share or financial results -- The report says competition may intensify and has resulted and may result in lower selling prices or demand, and that competitors may acquire market share.",
+      "covered: Data center and AI computing drive Nvidia's recent growth -- The report describes Nvidia as a data center scale AI infrastructure company and reports fiscal 2026 revenue up 65% with Data Center revenue up 68%, mostly from Blackwell.",
+      "MISSING: Risk from long manufacturing lead times or uncertain supply and demand -- The report never mentions long lead times or the risk of mismatching supply to uncertain demand; its remarks on competitors affecting foundry capacity and an export-related H20 inventory charge address narrower issues."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Nvidia states that competition may intensify with new product offerings, new entrants and consolidations, and that competitors' products may be cheaper or provide better functionality, which has resulted in and may result in lower selling prices or demand for its products.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nvidia states that some competitors operate their own fabrication facilities and have longer operating histories, larger customer bases, more comprehensive IP portfolios, more design wins, and greater financial, sales, marketing and distribution resources.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nvidia states that competitors may acquire market share and may affect its ability to procure sufficient foundry capacity and scarce input materials in a supply-constrained environment.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nvidia states that some customers have in-house expertise and internal development capabilities and can use or develop their own solutions to replace Nvidia's products.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nvidia states that others may offer cloud-based services that compete with its AI cloud service offerings, and that it may not establish sufficient market share to reach the scale it needs.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nvidia states that obtaining design wins can be a lengthy process, that design wins do not guarantee revenue, and that failing to obtain one may prevent future design wins in subsequent generations.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Nvidia describes itself as a data center scale AI infrastructure company. Fiscal 2026 revenue was $215.9 billion, up 65% from a year ago, and Data Center revenue was up 68%. Blackwell architectures represented the majority of Data Center revenue.",
+          "source_ids": [
+            "0001045810-26-000021:mdna:0"
+          ]
+        },
+        {
+          "text": "Nvidia states it is on a one-year product cadence for Data Center compute, including its Rubin platform, and that customers may postpone purchases of new architectures or adopt new technologies more gradually than anticipated.",
+          "source_ids": [
+            "0001045810-26-000021:mdna:0"
+          ]
+        },
+        {
+          "text": "Nvidia states that the rise of high-quality open-source foundation models could reduce demand for its products if such models are deployed on competitors' platforms.",
+          "source_ids": [
+            "0001045810-26-000021:mdna:0"
+          ]
+        },
+        {
+          "text": "Nvidia reports revenue concentration: one direct customer represented 22% of total revenue and another direct customer represented 14% of total revenue in fiscal 2026.",
+          "source_ids": [
+            "0001045810-26-000021:mdna:1",
+            "0001045810-26-000021:risk_factors:2"
+          ]
+        },
+        {
+          "text": "Nvidia states that the China market, where its offerings are limited by export controls, is highly competitive, that it was effectively foreclosed from competing in China's data center compute market as of fiscal year end 2026, and that this helped competitors build larger developer and customer ecosystems.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:2",
+            "0001045810-26-000021:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Nvidia states that additional export controls may benefit competitors offering alternatives less likely to be restricted, and that controls may disadvantage it against competitors selling chips outside the scope of such controls.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:3",
+            "0001045810-26-000021:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Nvidia recorded a $4.5 billion charge in the first quarter of fiscal year 2026 associated with H20 for excess inventory and purchase obligations, as demand for H20 products diminished. It states it has not generated any revenue under the H200 licensing program to date.",
+          "source_ids": [
+            "0001045810-26-000021:mdna:0",
+            "0001045810-26-000021:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Nvidia reports that it has received broad requests for information from competition regulators in the European Union, the United States, the United Kingdom, China, and South Korea, including on the markets in which it competes and its competition.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:3"
+          ]
+        },
+        {
+          "text": "The filing sections read do not give a quantitative market-share figure and do not name specific competitors such as AMD or Intel.",
+          "source_ids": [
+            "0001045810-26-000021:risk_factors:0"
+          ]
+        }
+      ],
+      "missing": [
+        "NVDA FY2026 Risk Factors, the unread chunks of the regulatory and IP section (only 4 to 5 of 6 chunks read)"
+      ],
+      "message": "NVDA latest risk_factors was only partly read (4 of 6 chunks).\nNVDA latest risk_factors was only partly read (5 of 6 chunks)."
+    }
+  },
+  {
+    "id": "q10-costco-walmart-risks",
+    "passed": true,
+    "seconds": 47,
+    "reasons": [
+      "sources: 8 cited, 3 needed",
+      "covered: Describes competition as a risk for both Costco and Walmart -- The report says Costco describes retail as highly competitive and that Walmart's risk factors include competition from other retailers, wholesale clubs and omnichannel rivals.",
+      "covered: Describes cybersecurity or data security as a risk for both Costco and Walmart -- The report states both cite cybersecurity risks, with Costco warning of more sophisticated cyber threats and unauthorized data access and Walmart saying AI has intensified existing cybersecurity risks."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Costco's risk factors are concentrated in its U.S. and Canadian operations, which made up 86% and 83% of 2026 net sales and operating income, with California at 26% of U.S. net sales.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Walmart's risk factors center on omnichannel and eCommerce execution, shifts toward AI-driven shopping, consumer trend forecasting, and competition from other retailers, wholesale clubs and omnichannel rivals.",
+          "source_ids": [
+            "0000104169-26-000055:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Both companies cite strong competition and macroeconomic conditions as risks to financial performance. Costco describes the retail business as highly competitive, and Walmart names macro-economic factors as a material risk.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1",
+            "0000104169-26-000055:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Both companies cite tariffs and trade policy. Costco says trade actions have raised the cost of some merchandise and higher tariffs could hurt results. Walmart expects the dynamic tariff environment to continue into fiscal 2027.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1",
+            "0000104169-26-000055:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Both companies cite cybersecurity and AI-related risks. Costco warns of more sophisticated cyber threats and AI risks such as unauthorized data access. Walmart says AI has intensified existing cybersecurity risks.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:0",
+            "0000104169-26-000055:risk_factors:1"
+          ]
+        },
+        {
+          "text": "Both companies say many insurance-related liabilities are funded predominantly through self-insurance, leaving them exposed to uninsured losses.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1",
+            "0000104169-26-000055:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Both companies face foreign exchange risk. Costco's international operations, including Canada, generated 27% of net sales and 35% of operating income in 2026. Walmart's International segment generated about 19% of its consolidated net sales in fiscal 2026 and it flags currency fluctuations as a material risk.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1",
+            "0000104169-26-000055:risk_factors:2",
+            "0000104169-26-000055:risk_factors:3"
+          ]
+        },
+        {
+          "text": "Costco-specific risks include new warehouses drawing members from existing sites, site availability and regulatory constraints on expansion, and dependence on the Kirkland Signature brand's member acceptance.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:0"
+          ]
+        },
+        {
+          "text": "Costco operates 292 warehouses outside the U.S., equal to 31% of its warehouse locations, and it cites international conflicts and less stable host locations as risks.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1"
+          ]
+        },
+        {
+          "text": "Walmart-specific risks include changes in pharmacy and health-care reimbursement, DEA and FDA oversight, the consent order connected to VIZIO, and litigation including pricing-related antitrust suits and multidistrict litigation over acetaminophen and baby food.",
+          "source_ids": [
+            "0000104169-26-000055:risk_factors:2",
+            "0000104169-26-000055:risk_factors:3",
+            "0000104169-26-000055:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Both companies cite legal proceedings. Costco names grand jury investigations and government audits that could require substantial payments, and Walmart says litigation could materially affect its results, financial position and liquidity.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:2",
+            "0000104169-26-000055:risk_factors:4"
+          ]
+        },
+        {
+          "text": "Both companies say their stock prices reflect high market expectations, and failing to meet them could lower the stock price.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1",
+            "0000104169-26-000055:risk_factors:2"
+          ]
+        },
+        {
+          "text": "Both companies cite pandemics and natural disasters or climate events as operational risks. Costco notes its California and Washington operations could be affected, and Walmart names natural disasters, climate change and geopolitical events.",
+          "source_ids": [
+            "0000909832-26-000093:risk_factors:1",
+            "0000104169-26-000055:risk_factors:0"
+          ]
+        }
+      ],
+      "missing": [],
+      "message": ""
+    }
+  },
+  {
+    "id": "q11-pfizer-revenue",
+    "passed": true,
+    "seconds": 47,
+    "reasons": [
+      "sources: 4 cited, 2 needed",
+      "covered: Gives total revenue of about 81.3 billion dollars for 2021 -- The report states total revenue rose to $81.3 billion in 2021.",
+      "covered: Gives total revenue of about 62.6 billion dollars for the latest year, 2025 -- The report states total revenue was $62.6 billion in 2025.",
+      "covered: Gives total revenue of about 41.7 billion dollars for 2020 -- The report gives $41.7 billion for 2020, as restated in the 2021 10-K.",
+      "covered: Gives 2019 revenue, or says clearly that it could not be retrieved -- The report gives 2019 total revenue as $40.9 billion."
+    ],
+    "report": {
+      "claims": [
+        {
+          "text": "Pfizer's total revenue was $40.9 billion in 2019 and $41.7 billion in 2020 (as restated in the 2021 10-K, which reflects discontinued operations).",
+          "source_ids": [
+            "0000078003-22-000027:mdna:2"
+          ]
+        },
+        {
+          "text": "Total revenue rose to $81.3 billion in 2021, up 95% from 2020 and roughly double 2019, driven mainly by Comirnaty, which contributed $36.8 billion versus $154 million in 2020.",
+          "source_ids": [
+            "0000078003-22-000027:mdna:0",
+            "0000078003-22-000027:mdna:2"
+          ]
+        },
+        {
+          "text": "Total revenue was $62.6 billion in 2025, down 2% from $63.6 billion in 2024, with an operational decrease of $1.3 billion partly offset by $247 million of favorable foreign exchange.",
+          "source_ids": [
+            "0000078003-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "The 2025 decline was primarily driven by lower COVID-19 product revenues, partly offset by increases from the Vyndaqel family, Eliquis, Padcev, Lorbrena, Abrysvo and Oncology biosimilars.",
+          "source_ids": [
+            "0000078003-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Comparing the years, 2025 revenue of $62.6 billion was about 23% below the 2021 peak of $81.3 billion, but about 50% above 2020 ($41.7 billion) and about 53% above 2019 ($40.9 billion). These percentages are calculated from the reported totals.",
+          "source_ids": [
+            "0000078003-22-000027:mdna:0",
+            "0000078003-26-000026:mdna:0"
+          ]
+        },
+        {
+          "text": "Excluding Comirnaty and Paxlovid, total revenues increased 6% operationally in 2025, and the filing notes that Comirnaty revenue is concentrated in the fourth quarter due to vaccination seasonality.",
+          "source_ids": [
+            "0000078003-26-000026:mdna:0",
+            "0000078003-26-000026:mdna:1"
+          ]
+        },
+        {
+          "text": "The filing gives only 2025 versus 2024 detail, so it does not directly compare 2025 with 2019 or 2020 on a driver-by-driver basis.",
+          "source_ids": [
+            "0000078003-26-000026:mdna:0"
+          ]
+        }
+      ],
+      "missing": [
+        "PFE 2019 Management's Discussion (MD&A) was not retrieved",
+        "PFE 2020 Management's Discussion (MD&A) was not retrieved",
+        "PFE 2021 Management's Discussion (MD&A) remaining 3 of 6 chunks not read",
+        "PFE latest (2025) Management's Discussion (MD&A) remaining 4 of 6 chunks not read"
+      ],
+      "message": "PFE 2019 mdna was not retrieved (status: not_found).\nPFE 2020 mdna was not retrieved (status: not_found).\nPFE 2021 mdna was only partly read (3 of 6 chunks).\nPFE latest mdna was only partly read (2 of 6 chunks).\nPFE 2019 mdna was not retrieved (status: not_found).\nPFE 2020 mdna was not retrieved (status: not_found)."
+    }
+  }
+]
