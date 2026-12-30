@@ -28,3 +28,6 @@
   What did change clearly: early stopping 8 to 0, re-researched reports 4 to 0.
 - Claude's mistake: a temporary script named h2.py shadowed a Python library, so later runs silently
   re-applied an old edit and duplicated rows in the handoff (also worth a CLAUDE_CODE_NOTES line).
+- Docker check found two bugs that local runs hid: a space after `=` in .env reached SEC as part of the
+  header (python-dotenv strips it, docker --env-file does not), and the raw error, with the contact
+  details in it, was returned in the report. Errors now stay in the logs.

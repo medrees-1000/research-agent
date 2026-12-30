@@ -43,8 +43,9 @@ def test_no_sources_means_no_model_call(monkeypatch):
     report = update["report"]
     assert report.claims == [] and update["missing"] == []
     assert synthesizer.NO_SOURCES_MESSAGE in report.message
-    for part in ("AAPL", "previous", "risk_factors", "boom"):
+    for part in ("AAPL", "previous", "risk_factors"):
         assert part in report.message
+    assert "boom" not in report.message  # raw errors stay in the logs
 
 
 def test_checks_citations_and_adds_limitations(monkeypatch):

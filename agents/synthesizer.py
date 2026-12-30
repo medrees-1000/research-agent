@@ -75,8 +75,6 @@ def _limitations(findings: list[Finding]) -> list[str]:
                 f"{finding.company} {finding.period} {finding.section} "
                 f"was not retrieved (status: {status}"
             )
-            if finding.error:
-                base += f", error: {finding.error}"
             notes.append(base + ").")
             continue
 
