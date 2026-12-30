@@ -41,10 +41,7 @@ def _source_id(source: object) -> str | None:
 def _check_claims(claims: list[Claim], known_ids: set[str]) -> tuple[list[Claim], list[str]]:
     """Return (claims to keep, texts of dropped claims).
 
-    TODO 1: remove every source id that is not in `known_ids`.
-    TODO 2: a claim with no id left is dropped; keep its text for the second list.
-            (Claim requires at least one id, so decide before building a new one.
-            `claim.model_copy(update={...})` makes a changed copy.)
+    Unknown source ids are removed; a claim with none left is dropped.
     """
     kept: list[Claim] = []
     dropped: list[str] = []
@@ -61,12 +58,7 @@ def _check_claims(claims: list[Claim], known_ids: set[str]) -> tuple[list[Claim]
 
 
 def _limitations(findings: list[Finding]) -> list[str]:
-    """One sentence for each thing the reader should know was not fully read.
-
-    TODO 3: a "failed" or "not_found" finding: name its company, period, section and
-            status (plus `error` when there is one).
-    TODO 4: a summary ending "Read X of Y chunks." was only partly read: say so.
-    """
+    """One sentence for each section that was not retrieved or only partly read."""
     notes: list[str] = []
     for finding in findings:
         status = finding.status
@@ -99,23 +91,9 @@ def _build_llm():
 async def synthesizer_node(state: ResearchState) -> dict:
     """Write the report. Returns `report` and `missing` (both replace old values).
 
-    Input:  `question`, `findings`, `sources`.
-    Failure: if the model still fails after the retry, let the exception out; the
-             job runner marks the job failed.
-
-    TODO 6: no sources: no model call. Report with no claims, and a message made of
-            NO_SOURCES_MESSAGE plus the limitations. `missing` is [].
-    TODO 7: otherwise send a system prompt and a user message holding the question,
-            the summaries of the "ok" findings and the limitations. The prompt says:
-              - every claim cites source ids copied from the summaries
-              - `missing` lists only what could still be fetched: Risk Factors or
-                Management's Discussion from a 10-K; otherwise leave it empty
-              - never call a risk "removed" if a section was only partly read
-              - if the filings don't answer the question, say so
-              - no investment advice
-    TODO 8: run _check_claims against the ids in `sources`; log each dropped claim.
-    TODO 9: set report.message (replace whatever the model put there) to the
-            limitations plus one line per dropped claim, including its text.
+    With no sources there is no model call. `report.message` is written by code, so the
+    model cannot leave a limitation out. If the model still fails after the retry, the
+    exception goes to the job runner, which marks the job failed.
     """
     
     question: str = state["question"]

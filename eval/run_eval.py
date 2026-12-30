@@ -107,6 +107,11 @@ async def main() -> None:
     cases = yaml.safe_load(GOLDEN.read_text()) or []
     if not cases:
         sys.exit(f"No cases in {GOLDEN}. Write at least 5.")
+    only = sys.argv[1:]  # optional case ids, e.g. `run_eval.py q1`
+    if only:
+        cases = [case for case in cases if case["id"] in only]
+        if not cases:
+            sys.exit(f"No case with id {only}")
 
     records = []
     with httpx.Client(base_url=BASE_URL, timeout=30) as client:
@@ -126,8 +131,9 @@ async def main() -> None:
 
     passed_count = sum(r["passed"] for r in records)
     print(f"\nPass rate: {passed_count}/{len(records)} ({passed_count / len(records):.0%})")
-    RESULTS.write_text(json.dumps(records, indent=2, ensure_ascii=False))
-    print(f"Details saved to {RESULTS}")
+    if not only:  # a partial run must not overwrite a full run's results
+        RESULTS.write_text(json.dumps(records, indent=2, ensure_ascii=False))
+        print(f"Details saved to {RESULTS}")
 
 
 if __name__ == "__main__":

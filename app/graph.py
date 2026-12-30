@@ -1,7 +1,15 @@
 """The StateGraph: nodes, edges and routing.
 
+Routing rule, in plain words:
+  1. After the Planner: run the research agent if there are sub-tasks. With none on the
+     first visit, reply "not enough information". With none on a second visit, write the
+     report from what was already found.
+  2. After the research agent: run it again until every sub-task is done.
+  3. After the Synthesizer: go back to the Planner only if something fetchable is missing,
+     the one trip has not been used, and not every sub-task failed (a shared failure,
+     such as the MCP server being down, would only repeat).
+
 A routing function only READS state and returns the name of the next node.
-It cannot change state.
 """
 
 from langgraph.graph import END, START, StateGraph
@@ -9,10 +17,8 @@ from langgraph.graph import END, START, StateGraph
 from agents.planner import planner_node
 from agents.researcher import researcher_node
 from agents.synthesizer import synthesizer_node
-
 from agents.schemas import Report
 from app.state import ResearchState
-from agents.schemas import Report
 
 MAX_LOOPS = 1  # trips back to the Planner
 
@@ -23,12 +29,7 @@ INSUFFICIENT_MESSAGE = (
 
 
 def route_after_plan(state: ResearchState) -> str:
-    """Return "research_agent", "synthesizer" or "insufficient".
-
-    TODO 1: there are sub-tasks to run.
-    TODO 2: no sub-tasks on the first visit.
-    TODO 3: no sub-tasks on the second visit (keep the earlier results).
-    """
+    """Rule 1: "research_agent", "synthesizer" or "insufficient"."""
     sub_tasks = state.get("sub_tasks") or []
     if sub_tasks:
         return "research_agent"
@@ -41,24 +42,16 @@ def route_after_plan(state: ResearchState) -> str:
 
 
 def route_after_research(state: ResearchState) -> str:
-    """Return "research_agent" while tasks remain, else "synthesizer".
-
-    TODO 4: compare the bookmark with the length of the to-do list.
-    """
+    """Rule 2: "research_agent" while sub-tasks remain, else "synthesizer"."""
     next_task = state.get("next_task") or 0
     sub_tasks = state.get("sub_tasks") or []
     return "research_agent" if next_task < len(sub_tasks) else "synthesizer"
 
 
 def route_after_synthesis(state: ResearchState) -> str:
-    """Return "planner" or END.
+    """Rule 3: "planner" or END.
 
     `state["missing"]` holds only things that could still be fetched.
-
-    TODO 5: nothing missing.
-    TODO 6: the trip back is already used.
-    TODO 7: every finding failed.
-    TODO 8: otherwise go back. Write the routing rule in your own words here.
     """
     missing = state.get("missing") or []
     if not missing:
@@ -79,7 +72,7 @@ async def _insufficient_node(state: ResearchState) -> dict:
     return {"report": Report(claims=[], missing=[], message=INSUFFICIENT_MESSAGE)}
 
 def build_graph():
-    """Build and compile the StateGraph(ResearchState). Next step."""
+    """Build and compile the graph."""
     graph = StateGraph(ResearchState)
     graph.add_node("planner", planner_node)
     graph.add_node("research_agent", researcher_node)

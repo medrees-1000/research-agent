@@ -28,9 +28,6 @@ def _pick_filing(filings: list[dict], period: str | int) -> dict | None:
     """Choose a filing for `period`. `filings` is newest first.
 
     Returns None when there is no such filing.
-
-    TODO 1: "latest" is the first one, "previous" the second (there may not be one).
-    TODO 2: an int matches a filing's "fiscal_year".
     """
     if period == "latest":
         return filings[0] if len(filings) >= 1 else None
@@ -47,11 +44,8 @@ def _pick_filing(filings: list[dict], period: str | int) -> dict | None:
 async def _call_tool(tool, args: dict) -> dict:
     """Run one MCP tool and return its result as a dict.
 
-    `await tool.ainvoke(args)` returns [{"type": "text", "text": "..."}].
-    On success the text is JSON. On failure it is a plain error sentence:
-    NO exception is raised for you.
-
-    TODO 3: parse the text; if it is not JSON, raise RuntimeError with that text.
+    A failed tool call does not raise: it returns a plain error sentence instead of JSON,
+    so that case is turned into a RuntimeError here.
     """
     response = await tool.ainvoke(args)
     if not isinstance(response, list) or not response or not isinstance(response[0], dict):
@@ -73,10 +67,7 @@ async def _call_tool(tool, args: dict) -> dict:
 
 
 def _build_llm(tools: list):
-    """Return a model that can ask for `tools`; `ainvoke(messages)` gives an AIMessage.
-
-    TODO 4: like the Planner's, with one retry. Use `bind_tools` (do it before `with_retry`).
-    """
+    """A model that can ask for `tools`, with one retry per call."""
     model = ChatAnthropic(model=RESEARCHER_MODEL, max_retries=0)
     model = model.bind_tools(tools)
     return model.with_retry(stop_after_attempt=2)
@@ -108,26 +99,10 @@ SYSTEM_PROMPT = (
 async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
     """Do one sub-task. May raise; researcher_node turns that into a failed Finding.
 
-    TODO 5: open `mcp_tools_session()`. No tools means the server is down: return a
-            "failed" Finding with an error, and do not build or call the model.
-    TODO 6: call list_filings, then _pick_filing. Nothing there: "not_found", no model call.
-    TODO 7: build the model with only the get_section tool. Messages: a system prompt
-            (list every distinct risk or point, each with a short exact quote and its
-            source id; no investment advice) and the sub-task's question.
-    TODO 8: loop. Ask the model; append its reply to the messages.
-            No `reply.tool_calls` means `reply.text` is the summary: stop.
-    TODO 9: for each tool call, run get_section. Take only `chunk` from the model; you
-            supply company, accession_number and section. Answer EVERY call with
-            ToolMessage(content=..., tool_call_id=call["id"], name=call["name"]).
-    TODO 10: each chunk returned "ok" becomes a Source with
-             id "<accession>:<section>:<chunk>" and the full chunk text as snippet.
-             Put that id in the ToolMessage so the model can cite it. No duplicates.
-    TODO 11: after MAX_TOOL_CALLS, run no more tools: answer further calls with
-             "limit reached, write your summary now".
-    TODO 12: no sources at all: "not_found". Otherwise "ok" with all source ids; if you
-             read fewer than total_chunks, end the summary with "Read X of Y chunks."
+    Code picks the filing. The model asks for chunks, at most MAX_TOOL_CALLS, then writes a
+    summary. Every chunk read becomes a Source, so the model cannot invent one.
     """
-    # TODO 5: open MCP session and verify required tools are available
+    # no tools means the server is down: fail without calling the model
     async with mcp_tools_session() as tools:
         tool_map = {t.name: t for t in tools}
         list_filings_tool = tool_map.get("list_filings")
@@ -148,7 +123,7 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
                 [],
             )
 
-        # TODO 6: fetch filings and select the target period without calling the LLM
+        # code picks the filing, so the model cannot read the wrong year
         filings_payload = await _call_tool(list_filings_tool, {"company": task.company})
         filings = filings_payload.get("filings", [])
         filing = _pick_filing(filings, task.period)
@@ -168,7 +143,7 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
 
         accession = filing["accession_number"]
 
-        # TODO 7: build model with only get_section and seed messages
+        # the model is offered only the chunk number
         llm = _build_llm([CHUNK_TOOL])
         messages = [
             SystemMessage(content=SYSTEM_PROMPT),
@@ -182,7 +157,7 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
         summary = ""
         tool_error: str | None = None
 
-        # TODO 8: tool-calling loop
+        # tool-calling loop with a hard cap
         for _ in range(MAX_MODEL_TURNS):
             reply = await llm.ainvoke(messages)
             messages.append(reply)
@@ -192,7 +167,7 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
                 summary = reply.text if hasattr(reply, "text") else str(reply.content)
                 break
 
-            # TODO 9 & TODO 11: execute get_section up to MAX_TOOL_CALLS
+            # every call gets a reply, even after the limit
             for call in tool_calls:
                 call_id = call["id"]
                 call_name = call["name"]
@@ -265,7 +240,7 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
                     )
                 )
 
-    # TODO 12: finalize Finding status, source_ids, and chunk-count suffix
+    # nothing read: "failed" if a tool broke, else "not_found"
     if not sources:
         return (
             Finding(
@@ -308,12 +283,8 @@ async def _research(task: SubTask) -> tuple[Finding, list[Source]]:
 async def researcher_node(state: ResearchState) -> dict:
     """Run the sub-task at `next_task`.
 
-    Output: `findings` (one), `sources`, `next_task` (advanced by one).
-    Failure: never raises. Errors and timeouts become a "failed" Finding.
-
-    TODO 13: run _research under asyncio.wait_for with TIMEOUT_SECONDS.
-    TODO 14: on any Exception, log it and record it in Finding.error.
-    TODO 15: advance next_task in BOTH cases, or the graph repeats this task.
+    Output: `findings` (one), `sources`, `next_task` (advanced even on failure).
+    Never raises: errors and timeouts become a "failed" Finding.
     """
     next_task = state.get("next_task", 0)
     sub_tasks = state.get("sub_tasks") or []

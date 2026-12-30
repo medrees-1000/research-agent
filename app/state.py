@@ -13,20 +13,10 @@ from agents.schemas import SubTask, Report, Source, Finding
 
 class ResearchState(TypedDict, total=False):
     question: str
-    # TODO 1: sub_tasks   - the Planner's to-do list
-    # TODO 2: next_task   - position of the next sub-task to run
-    # TODO 3: findings    - one Finding per research agent run
-    # TODO 4: sources     - every Source collected
-    # TODO 5: missing     - what the Synthesizer still needs
-    # TODO 6: loop_count  - trips back to the Planner so far
-    # TODO 7: report      - the final Report
-    #
-    # For each one, decide: replace or add? Ask yourself what happens to the
-    # old value when a second node writes the same key.
-    sub_tasks: list[SubTask]
-    next_task: int
-    findings: Annotated[list[Finding], operator.add]
-    loop_count: int
-    sources: Annotated[list[Source], operator.add]
-    missing: list[str]
+    sub_tasks: list[SubTask]                            # the Planner's to-do list
+    next_task: int                                      # position of the next one to run
+    findings: Annotated[list[Finding], operator.add]    # added to: one per research run
+    loop_count: int                                     # trips back to the Planner
+    sources: Annotated[list[Source], operator.add]      # added to: every chunk read
+    missing: list[str]                                  # what the Synthesizer still needs
     report: Report | None

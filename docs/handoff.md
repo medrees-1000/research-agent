@@ -95,7 +95,9 @@ In the last run q8 (Nike: competition missing) and q9 (data center not stated as
 failed. Run three times each, both passed 2 of 3: run-to-run variation, so the fixes stay.
 
 ## Next step
-README, trace screenshot, Docker check.
+I review the drafted README (not committed yet). Then my parts: Loom link, `CLAUDE_CODE_NOTES.md`,
+`exam-answers.md`, the video. Then push. Optional: parallel research agents.
+Done since the last eval: Docker check passed, screenshots in `traces/`.
 
 Open small items:
 - Speed: try parallel research agents first, then consider caching (Anthropic prompt caching

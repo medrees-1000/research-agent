@@ -1,4 +1,4 @@
-"""FastAPI entry point. /healthz works; the research routes are yours to build."""
+"""FastAPI entry point: routes, error handlers and request logging."""
 
 import logging
 import time
